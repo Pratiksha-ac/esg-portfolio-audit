@@ -1,0 +1,6 @@
+ticker,company,sector,shares,market_value
+aapl,Apple Inc,Technology,100,20000
+msft,Microsoft Corp,Technology,80,32000
+gm,General Motors Co,Automotive,50,5000
+dis,Walt Disney Co,Entertainment,70,7000
+xom,Exxon Mobil,Energy,120,15000

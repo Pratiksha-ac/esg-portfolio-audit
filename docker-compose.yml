@@ -1,0 +1,64 @@
+services:
+
+  postgres:
+
+    image: postgres:16
+
+    container_name: esg-postgres
+
+    environment:
+
+      POSTGRES_DB: esg_audit
+
+      POSTGRES_USER: postgres
+
+      POSTGRES_PASSWORD: Postgres@123
+
+
+    ports:
+
+      - "5432:5432"
+
+
+    volumes:
+
+      - postgres_data:/var/lib/postgresql/data
+
+
+
+  api:
+
+    build: .
+
+    container_name: esg-api
+
+
+    depends_on:
+
+      - postgres
+
+
+    ports:
+
+      - "8000:8000"
+
+
+    environment:
+
+      DB_HOST: postgres
+
+      DB_PORT: 5432
+
+      DB_NAME: esg_audit
+
+      DB_USER: postgres
+
+      DB_PASSWORD: Postgres@123
+
+
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+
+volumes:
+
+  postgres_data:
